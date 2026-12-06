@@ -58,7 +58,7 @@ export default function ContactFormLayout ({
             type="email"
             value={email}
             onChange={(e) => onEmailChange(e.target.value)}
-            placeholder="info@compassionate4you.com"
+            placeholder="compassionateforall@gmail.com"
             style={{ width: '100%', padding: '8px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
           />
         </div>
