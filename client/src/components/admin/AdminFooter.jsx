@@ -41,8 +41,8 @@ function AdminFooter() {
                             <polyline points="22,6 12,13 2,6" />
                         </svg>
 
-                        <a href="mailto:info@compassionate4you.com">
-                            info@compassionate4you.com
+                        <a href="mailto:compassionateforall@gmail.com">
+                            compassionateforall@gmail.com
                         </a>
                     </div>
                 </section>
@@ -96,17 +96,17 @@ function AdminFooter() {
                         <div className="admin-footer-hours">
                             <div className="admin-footer-hours-row">
                                 <span>Monday-Friday</span>
-                                <span>8:00 AM - 6:00 PM</span>
+                                <span>10:00 AM - 4:00 PM</span>
                             </div>
 
                             <div className="admin-footer-hours-row">
                                 <span>Saturday</span>
-                                <span>9:00 AM - 2:00 PM</span>
+                                <span>Closed (available via phone)</span>
                             </div>
 
                             <div className="admin-footer-hours-row">
                                 <span>Sunday</span>
-                                <span>Closed</span>
+                                <span>Closed (available via phone)</span>
                             </div>
                         </div>
                     </div>
