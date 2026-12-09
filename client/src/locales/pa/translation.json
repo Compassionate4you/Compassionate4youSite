@@ -324,16 +324,16 @@
     "quickLinks": "ਤੇਜ਼ ਲਿੰਕ",
     "contactUs": "ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ",
     "phone": "(925) 425-7104",
-    "email": "info@compassionate4you.com",
+    "email": "compassionateforall@gmail.com",
     "address1": "1501 N Broadway, Ste 350A/B",
     "address2": "Walnut Creek, CA 94596",
     "officeHours": "ਦਫ਼ਤਰ ਦਾ ਸਮਾਂ",
     "weekdays": "ਸੋਮਵਾਰ – ਸ਼ੁੱਕਰਵਾਰ",
-    "weekdayHours": "ਸਵੇਰੇ 8:00 – ਸ਼ਾਮ 6:00",
+    "weekdayHours": "ਸਵੇਰੇ 10:00 – ਸ਼ਾਮ 4:00",
     "saturday": "ਸ਼ਨੀਵਾਰ",
-    "saturdayHours": "ਸਵੇਰੇ 9:00 – ਦੁਪਹਿਰ 2:00",
+    "saturdayHours": "ਬੰਦ (ਫ਼ੋਨ ਰਾਹੀਂ ਉਪਲਬਧ)",
     "sunday": "ਐਤਵਾਰ",
-    "sundayClosed": "ਬੰਦ",
+    "sundayClosed": "ਬੰਦ (ਫ਼ੋਨ ਰਾਹੀਂ ਉਪਲਬਧ)",
     "copyright": "Compassionate Home Health & Hospice. ਸਾਰੇ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।"
   },
   "accessibility": {
@@ -432,7 +432,7 @@
       },
       "hours-availability": {
         "question": "ਤੁਹਾਡੇ ਕੰਮ ਦੇ ਘੰਟੇ ਕੀ ਹਨ?",
-        "answer": "ਸਾਡਾ ਦਫ਼ਤਰ $t(footer.weekdays), $t(footer.weekdayHours), ਅਤੇ $t(footer.saturday), $t(footer.saturdayHours) ਖੁੱਲ੍ਹਾ ਰਹਿੰਦਾ ਹੈ। $t(footer.sunday) ਨੂੰ ਬੰਦ ਰਹਿੰਦਾ ਹੈ। ਸਮਾਂ ਹਰ ਪੰਨੇ ਦੇ ਹੇਠਾਂ ਵੀ ਦਿੱਤਾ ਗਿਆ ਹੈ।"
+        "answer": "ਸਾਡਾ ਦਫ਼ਤਰ $t(footer.weekdays), $t(footer.weekdayHours) ਖੁੱਲ੍ਹਾ ਰਹਿੰਦਾ ਹੈ। $t(footer.saturday) ਅਤੇ $t(footer.sunday) ਨੂੰ ਅਸੀਂ ਬੰਦ ਰਹਿੰਦੇ ਹਾਂ, ਪਰ ਤੁਸੀਂ ਫ਼ੋਨ ਰਾਹੀਂ ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰ ਸਕਦੇ ਹੋ। ਸਮਾਂ ਹਰ ਪੰਨੇ ਦੇ ਹੇਠਾਂ ਵੀ ਦਿੱਤਾ ਗਿਆ ਹੈ।"
       },
       "family-support": {
         "question": "ਕੀ ਤੁਸੀਂ ਪਰਿਵਾਰਕ ਮੈਂਬਰਾਂ ਲਈ ਸਹਾਇਤਾ ਦਿੰਦੇ ਹੋ?",

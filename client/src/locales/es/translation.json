@@ -393,16 +393,16 @@
     "quickLinks": "Enlaces Rápidos",
     "contactUs": "Contáctenos",
     "phone": "(925) 425-7104",
-    "email": "info@compassionate4you.com",
+    "email": "compassionateforall@gmail.com",
     "address1": "1501 N Broadway, Ste 350A/B",
     "address2": "Walnut Creek, CA 94596",
     "officeHours": "Horario de Oficina",
     "weekdays": "Lunes – Viernes",
-    "weekdayHours": "8:00 AM – 6:00 PM",
+    "weekdayHours": "10:00 AM – 4:00 PM",
     "saturday": "Sábado",
-    "saturdayHours": "9:00 AM – 2:00 PM",
+    "saturdayHours": "Cerrado (disponible por teléfono)",
     "sunday": "Domingo",
-    "sundayClosed": "Cerrado",
+    "sundayClosed": "Cerrado (disponible por teléfono)",
     "copyright": "Compassionate Home Health & Hospice. Todos los derechos reservados."
   },
   "accessibility": {
@@ -501,7 +501,7 @@
       },
       "hours-availability": {
         "question": "¿Cuál es su horario?",
-        "answer": "Nuestra oficina abre $t(footer.weekdays), $t(footer.weekdayHours), y $t(footer.saturday), $t(footer.saturdayHours). Cerramos el $t(footer.sunday). El horario también aparece al final de cada página."
+        "answer": "Nuestra oficina abre $t(footer.weekdays), $t(footer.weekdayHours). Cerramos el $t(footer.saturday) y el $t(footer.sunday), pero puede comunicarse con nosotros por teléfono. El horario también aparece al final de cada página."
       },
       "family-support": {
         "question": "¿Ofrecen apoyo para los familiares?",
