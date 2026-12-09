@@ -169,3 +169,16 @@
   background: var(--section-bg, var(--color-gray));
   color: var(--section-text, #ffffff);
 }
+
+/* Feedback changes: size headings to their actual column so long words remain intact. */
+.c4-header-cards .c4-section__heading {
+  container-type: inline-size;
+}
+
+.c4-header-cards .c4-section__title {
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  font-size: clamp(1.5rem, 8cqi, 4.25rem);
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: auto;
+}
