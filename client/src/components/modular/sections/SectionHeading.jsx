@@ -1,11 +1,19 @@
 import { useId } from 'react'
+import { useTranslation } from 'react-i18next'
+import { resolveLocalizedText } from '../cards/CardBase'
 
-export default function SectionHeading ({ id, title, subtitle, label }) {
+export default function SectionHeading ({ id, title, titlePath, subtitle, subtitlePath, label, labelPath }) {
+  const { t, i18n } = useTranslation()
+  const lang = i18n.language || 'en'
+  const resolvedLabel = resolveLocalizedText(t, labelPath, label, lang)
+  const resolvedTitle = resolveLocalizedText(t, titlePath, title, lang)
+  const resolvedSubtitle = resolveLocalizedText(t, subtitlePath, subtitle, lang)
+
   return (
     <header className='c4-section__heading'>
-      {label && <p className='c4-section__label'>{label}</p>}
-      {title && <h2 id={id} className='c4-section__title'>{title}</h2>}
-      {subtitle && <p className='c4-section__subtitle'>{subtitle}</p>}
+      {resolvedLabel && <p className='c4-section__label'>{resolvedLabel}</p>}
+      {resolvedTitle && <h2 id={id} className='c4-section__title'>{resolvedTitle}</h2>}
+      {resolvedSubtitle && <p className='c4-section__subtitle'>{resolvedSubtitle}</p>}
     </header>
   )
 }

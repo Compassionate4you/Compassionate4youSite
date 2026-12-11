@@ -1,6 +1,6 @@
 // DT-903 DT-922 DT-622 Sprint 9
 // PBall
-// Service handling user-created cards with database persistence and direct element color storage
+// Service handling user-created cards with database persistence, direct element color storage, and i18n text path metadata
 
 import { API_BASE_URL } from './api'
 
@@ -12,11 +12,54 @@ const DEFAULT_CARD_COLORS = {
   textColor: { light: '#334155', dark: '#cbd5e1' }
 }
 
+export const CARD_TEXT_FIELDS = ['header', 'title', 'paragraph', 'text', 'imageAlt']
+
+function rewritePathPrefix (pathValue, oldPrefix, newPrefix) {
+  if (typeof pathValue !== 'string' || !oldPrefix) return pathValue
+  if (pathValue.startsWith(oldPrefix)) {
+    return `${newPrefix}${pathValue.slice(oldPrefix.length)}`
+  }
+  return pathValue
+}
+
+/**
+ * Ensure localizable fields on a card's content object carry `<field>_path` entries
+ * formatted as `cards.<cardId>.<field>`.
+ */
+export function ensureCardTextPaths (cardId, content = {}, oldId = null) {
+  const id = String(cardId || '').trim()
+  if (!id || !content || typeof content !== 'object') return content
+
+  const oldPrefix = oldId && oldId !== id ? `cards.${String(oldId).trim()}.` : null
+  const newPrefix = `cards.${id}.`
+  const next = { ...content }
+
+  for (const field of CARD_TEXT_FIELDS) {
+    const pathKey = `${field}_path`
+    const existingPath = rewritePathPrefix(next[pathKey], oldPrefix, newPrefix)
+    const rawValue = next[field]
+    const hasText = typeof rawValue === 'string'
+      ? rawValue.trim().length > 0
+      : Boolean(rawValue && typeof rawValue === 'object' && Object.values(rawValue).some(v => typeof v === 'string' && v.trim().length > 0))
+
+    if (typeof existingPath === 'string' && existingPath.trim()) {
+      next[pathKey] = existingPath.trim()
+    } else if (hasText) {
+      next[pathKey] = `${newPrefix}${field}`
+    }
+  }
+
+  return next
+}
+
 export const CardStorageService = {
   data: (() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
-      return saved ? JSON.parse(saved) : []
+      const parsed = saved ? JSON.parse(saved) : []
+      return Array.isArray(parsed)
+        ? parsed.map(c => (c && c.id ? { ...c, content: ensureCardTextPaths(c.id, c.content || {}) } : c))
+        : []
     } catch {
       return []
     }
@@ -33,7 +76,9 @@ export const CardStorageService = {
       if (res.ok) {
         const remoteCards = await res.json()
         if (Array.isArray(remoteCards)) {
-          this.data = remoteCards
+          this.data = remoteCards.map(c => (
+            c && c.id ? { ...c, content: ensureCardTextPaths(c.id, c.content || {}) } : c
+          ))
           this._persist()
         }
       }
@@ -59,14 +104,20 @@ export const CardStorageService = {
     const resolvedColors = card.colors || card.content?.colors || DEFAULT_CARD_COLORS
     const baseContent = card.content || { header: '', text: '', imageUrl: '', facing: 'left', iconName: 'Heart' }
 
+    const mergedContent = {
+      ...baseContent,
+      header_path: baseContent.header_path || `cards.${trimmedId}.header`,
+      ...(baseContent.paragraph !== undefined
+        ? { paragraph_path: baseContent.paragraph_path || `cards.${trimmedId}.paragraph` }
+        : { text_path: baseContent.text_path || `cards.${trimmedId}.text` }),
+      colors: resolvedColors
+    }
+
     const newCard = {
       id: trimmedId,
       layout: card.layout || 'HEADER_TEXT_BOX',
       colors: resolvedColors,
-      content: {
-        ...baseContent,
-        colors: resolvedColors
-      }
+      content: ensureCardTextPaths(trimmedId, mergedContent)
     }
 
     this.data.push(newCard)
@@ -97,12 +148,15 @@ export const CardStorageService = {
       throw new Error(`Card with ID "${id}" not found`)
     }
 
+    const nextId = cardUpdates.id ? String(cardUpdates.id).trim() : this.data[index].id
+    const mergedContent = { ...this.data[index].content, ...(cardUpdates.content || {}) }
+
     const updated = {
       ...this.data[index],
       ...cardUpdates,
-      id: cardUpdates.id ? String(cardUpdates.id).trim() : this.data[index].id,
+      id: nextId,
       colors: { ...this.data[index].colors, ...(cardUpdates.colors || {}) },
-      content: { ...this.data[index].content, ...(cardUpdates.content || {}) }
+      content: ensureCardTextPaths(nextId, mergedContent, nextId !== id ? id : null)
     }
 
     this.data[index] = updated
@@ -173,7 +227,8 @@ export const CardStorageService = {
 
     const updated = {
       ...this.data[index],
-      id: trimmedNewId
+      id: trimmedNewId,
+      content: ensureCardTextPaths(trimmedNewId, this.data[index].content || {}, trimmedOldId)
     }
     this.data[index] = updated
     this._persist()

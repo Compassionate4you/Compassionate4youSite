@@ -4,7 +4,7 @@
 
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { pickText } from '../cards/CardBase'
+import { resolveContentText } from '../cards/CardBase'
 import { apiSubmitContactForm } from '../../../services/api'
 import '../../../styles/components/modular/sections/ContactFormSection.css'
 
@@ -21,12 +21,12 @@ export default function ContactFormSection ({
   const lang = i18n.language || 'en'
   const data = content || config?.content || {}
 
-  const title = pickText(data.title || data.header || config?.title || '', lang) || t('landing.contactTitle')
-  const phone = pickText(data.phone || '', lang) || t('landing.contactPhone')
-  const email = pickText(data.email || '', lang) || t('landing.contactEmail')
-  const fax = pickText(data.fax || '', lang) || t('landing.contactFax')
-  const addressLine1 = pickText(data.addressLine1 || '', lang) || t('landing.contactAddressLine1')
-  const addressLine2 = pickText(data.addressLine2 || '', lang) || t('landing.contactAddressLine2')
+  const title = resolveContentText(t, data, ['title', 'header'], lang, config?.title) || t('landing.contactTitle')
+  const phone = resolveContentText(t, data, ['phone'], lang) || t('landing.contactPhone')
+  const email = resolveContentText(t, data, ['email'], lang) || t('landing.contactEmail')
+  const fax = resolveContentText(t, data, ['fax'], lang) || t('landing.contactFax')
+  const addressLine1 = resolveContentText(t, data, ['addressLine1'], lang) || t('landing.contactAddressLine1')
+  const addressLine2 = resolveContentText(t, data, ['addressLine2'], lang) || t('landing.contactAddressLine2')
 
   const [form, setForm] = useState(EMPTY_FORM)
   const [errors, setErrors] = useState({})

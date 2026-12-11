@@ -5,7 +5,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { pickText } from '../cards/CardBase'
+import { resolveContentText } from '../cards/CardBase'
 import resolveImageUrl from '../resolveImageUrl'
 import '../../../styles/components/modular/sections/FullscreenImageHeaderSection.css'
 
@@ -14,13 +14,13 @@ export default function FullscreenImageHeaderSection ({
   content = {},
   style = {}
 }) {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
   const lang = i18n.language || 'en'
   const data = content || config?.content || {}
-  const header = pickText(data.header || data.title || config?.title || '', lang)
-  const text = pickText(data.text || data.subtitle || data.description || '', lang)
+  const header = resolveContentText(t, data, ['header', 'title'], lang, config?.title)
+  const text = resolveContentText(t, data, ['text', 'subtitle', 'description'], lang)
   const imageUrl = resolveImageUrl(data.imageUrl || '/assets/images/CareImage1.jpeg')
-  const buttonText = pickText(data.buttonText || '', lang)
+  const buttonText = resolveContentText(t, data, ['buttonText'], lang)
   const buttonLink = data.buttonLink || '/schedule'
   const icon = data.icon || ''
 

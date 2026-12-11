@@ -7,7 +7,7 @@ import { getWelcomeBannerIcon } from './BannerSection'
 import ModularCard from '../cards/ModularCard'
 import { CardStorageService } from '../../../services/cardStorageService'
 import { SectionStorageService } from '../../../services/sectionStorageService'
-import { pickText } from '../cards/CardBase'
+import { resolveContentText } from '../cards/CardBase'
 import '../../../styles/components/modular/sections/CardSection.css'
 // DT-893: shared formatting rules (untouched defaults ignored, bold can be turned off)
 import { typographyStyle } from '../typographyStyle'
@@ -24,7 +24,7 @@ export default function CardSection ({
   className = '',
   style = {}
 }) {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   // Resolve section data from props or storage by slug/ID
   const targetId = slug || sectionId || config?.id
@@ -34,8 +34,7 @@ export default function CardSection ({
     ? content
     : (activeConfig.content || {})
 
-  const rawTitle = data.header || data.title || activeConfig.title || ''
-  const title = pickText(rawTitle, i18n.language)
+  const title = resolveContentText(t, data, ['header', 'title'], i18n.language || 'en', activeConfig.title)
 
   // Resolve card list from content.cardIds, fallback to embedded cards
   const cardIds = data.cardIds || []

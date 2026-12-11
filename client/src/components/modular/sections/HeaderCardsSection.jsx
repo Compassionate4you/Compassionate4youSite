@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import SectionHeading, { useSectionTitleId } from './SectionHeading'
 import SectionIcon from './SectionIcon'
 import resolveImageUrl from '../resolveImageUrl'
+import { resolveLocalizedText, resolveContentText, resolveLocalizedList } from '../cards/CardBase'
 // DT-902: Load the shared foundation and this layout's styles.
 import '../../../styles/components/modular/sections/SectionShared.css'
 import '../../../styles/components/modular/sections/HeaderCardsSection.css'
@@ -15,9 +17,16 @@ import '../../../styles/components/modular/sections/HeaderCardsSection.css'
 // DT-902: Preserve reference benefit lists as semantic lists beneath introductory copy.
 // DT-902: Support a gray surface alongside white, retaining the default for other values.
 export default function HeaderCardsSection ({
-  title, subtitle, label, items = [], backgroundImageUrl, headerPosition = 'left', surface, style = {}
+  title, titlePath, subtitle, subtitlePath, label, labelPath,
+  items = [], backgroundImageUrl, headerPosition = 'left', surface, style = {}
 }) {
-  const titleId = useSectionTitleId(title)
+  const { t, i18n } = useTranslation()
+  const lang = i18n.language || 'en'
+  const resolvedTitle = resolveLocalizedText(t, titlePath, title, lang)
+  const resolvedSubtitle = resolveLocalizedText(t, subtitlePath, subtitle, lang)
+  const resolvedLabel = resolveLocalizedText(t, labelPath, label, lang)
+
+  const titleId = useSectionTitleId(resolvedTitle)
   const [failedImage, setFailedImage] = useState(null)
   const resolvedBackground = resolveImageUrl(backgroundImageUrl)
   const hasBackground = Boolean(resolvedBackground && resolvedBackground !== failedImage)
@@ -37,21 +46,26 @@ export default function HeaderCardsSection ({
         />
       )}
       <div className='c4-section__inner c4-header-cards__inner'>
-        <SectionHeading id={titleId} title={title} subtitle={subtitle} label={label} />
+        <SectionHeading id={titleId} title={resolvedTitle} subtitle={resolvedSubtitle} label={resolvedLabel} />
         <ol className='c4-header-cards__grid'>
-          {items.map((item, index) => (
-            <li className='c4-header-cards__card' key={item.id} style={item.style}>
-              <span className='c4-header-cards__icon'><SectionIcon name={item.iconName} /></span>
-              {item.title && <h3 className='c4-header-cards__card-title'>{item.title}</h3>}
-              {item.description && <p className='c4-section__description'>{item.description}</p>}
-              {item.listItems?.length > 0 && (
-                <ul className='c4-section__description'>
-                  {item.listItems.map((text, index) => <li key={index}>{text}</li>)}
-                </ul>
-              )}
-              <span className='c4-header-cards__number' aria-hidden='true'>{index + 1}</span>
-            </li>
-          ))}
+          {items.map((item, index) => {
+            const itemTitle = resolveContentText(t, item, ['title', 'heading'], lang)
+            const itemDesc = resolveContentText(t, item, ['description', 'text'], lang)
+            const itemList = resolveLocalizedList(t, item.listItems_path, item.listItems)
+            return (
+              <li className='c4-header-cards__card' key={item.id} style={item.style}>
+                <span className='c4-header-cards__icon'><SectionIcon name={item.iconName} /></span>
+                {itemTitle && <h3 className='c4-header-cards__card-title'>{itemTitle}</h3>}
+                {itemDesc && <p className='c4-section__description'>{itemDesc}</p>}
+                {itemList?.length > 0 && (
+                  <ul className='c4-section__description'>
+                    {itemList.map((text, idx) => <li key={idx}>{text}</li>)}
+                  </ul>
+                )}
+                <span className='c4-header-cards__number' aria-hidden='true'>{index + 1}</span>
+              </li>
+            )
+          })}
         </ol>
       </div>
     </section>

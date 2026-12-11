@@ -1,6 +1,6 @@
 // DT-903 DT-922 DT-622 Sprint 9
 // PBall
-// Service handling user-created sections with database persistence and direct element color storage
+// Service handling user-created sections with database persistence, direct element color storage, and i18n text path metadata
 
 import { API_BASE_URL } from './api'
 
@@ -13,11 +13,108 @@ const DEFAULT_SECTION_COLORS = {
   accentColor: { light: '#366454', dark: '#4ade80' }
 }
 
+export const SECTION_TEXT_FIELDS = [
+  'header',
+  'title',
+  'text',
+  'subtitle',
+  'description',
+  'paragraph',
+  'label',
+  'buttonText',
+  'primaryLabel',
+  'secondaryButtonText',
+  'homeLabel',
+  'imageAlt',
+  'directionsText',
+  'mapAddress',
+  'addressLine1',
+  'addressLine2'
+]
+
+function rewritePathPrefix (pathValue, oldPrefix, newPrefix) {
+  if (typeof pathValue !== 'string' || !oldPrefix) return pathValue
+  if (pathValue.startsWith(oldPrefix)) {
+    return `${newPrefix}${pathValue.slice(oldPrefix.length)}`
+  }
+  return pathValue
+}
+
+/**
+ * Ensure localizable fields on a section's content object carry `<field>_path` entries
+ * formatted as `sections.<sectionId>.<field>`.
+ */
+export function ensureSectionTextPaths (sectionId, content = {}, oldId = null) {
+  const id = String(sectionId || '').trim()
+  if (!id || !content || typeof content !== 'object') return content
+
+  const oldPrefix = oldId && oldId !== id ? `sections.${String(oldId).trim()}.` : null
+  const newPrefix = `sections.${id}.`
+  const next = { ...content }
+
+  for (const field of SECTION_TEXT_FIELDS) {
+    const pathKey = `${field}_path`
+    const existingPath = rewritePathPrefix(next[pathKey], oldPrefix, newPrefix)
+    const rawValue = next[field]
+    const hasText = typeof rawValue === 'string'
+      ? rawValue.trim().length > 0
+      : Boolean(rawValue && typeof rawValue === 'object' && Object.values(rawValue).some(v => typeof v === 'string' && v.trim().length > 0))
+
+    if (typeof existingPath === 'string' && existingPath.trim()) {
+      next[pathKey] = existingPath.trim()
+    } else if (hasText) {
+      next[pathKey] = `${newPrefix}${field}`
+    }
+  }
+
+  if (Array.isArray(next.faqItems)) {
+    next.faqItems = next.faqItems.map((item, idx) => {
+      if (!item || typeof item !== 'object') return item
+      const updatedItem = { ...item }
+      const qPath = rewritePathPrefix(updatedItem.question_path, oldPrefix, newPrefix)
+      const aPath = rewritePathPrefix(updatedItem.answer_path, oldPrefix, newPrefix)
+      if (typeof qPath === 'string' && qPath.trim()) {
+        updatedItem.question_path = qPath.trim()
+      } else if (typeof updatedItem.question === 'string' && updatedItem.question.trim()) {
+        updatedItem.question_path = `${newPrefix}faqItems.${idx}.question`
+      }
+      if (typeof aPath === 'string' && aPath.trim()) {
+        updatedItem.answer_path = aPath.trim()
+      } else if (typeof updatedItem.answer === 'string' && updatedItem.answer.trim()) {
+        updatedItem.answer_path = `${newPrefix}faqItems.${idx}.answer`
+      }
+      return updatedItem
+    })
+  }
+
+  if (Array.isArray(next.items)) {
+    next.items = next.items.map((item, idx) => {
+      if (!item || typeof item !== 'object') return item
+      const updatedItem = { ...item }
+      for (const itemField of ['title', 'heading', 'description']) {
+        const pathKey = `${itemField}_path`
+        const existingItemPath = rewritePathPrefix(updatedItem[pathKey], oldPrefix, newPrefix)
+        if (typeof existingItemPath === 'string' && existingItemPath.trim()) {
+          updatedItem[pathKey] = existingItemPath.trim()
+        } else if (typeof updatedItem[itemField] === 'string' && updatedItem[itemField].trim()) {
+          updatedItem[pathKey] = `${newPrefix}items.${idx}.${itemField}`
+        }
+      }
+      return updatedItem
+    })
+  }
+
+  return next
+}
+
 export const SectionStorageService = {
   data: (() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
-      return saved ? JSON.parse(saved) : []
+      const parsed = saved ? JSON.parse(saved) : []
+      return Array.isArray(parsed)
+        ? parsed.map(s => (s && s.id ? { ...s, content: ensureSectionTextPaths(s.id, s.content || {}) } : s))
+        : []
     } catch {
       return []
     }
@@ -34,7 +131,9 @@ export const SectionStorageService = {
       if (res.ok) {
         const remoteSections = await res.json()
         if (Array.isArray(remoteSections)) {
-          this.data = remoteSections
+          this.data = remoteSections.map(s => (
+            s && s.id ? { ...s, content: ensureSectionTextPaths(s.id, s.content || {}) } : s
+          ))
           this._persist()
         }
       }
@@ -57,22 +156,26 @@ export const SectionStorageService = {
 
     const resolvedColors = section.colors || section.content?.colors || DEFAULT_SECTION_COLORS
 
+    const baseContent = {
+      ...(section.content || {}),
+      colors: resolvedColors,
+      header: section.content?.header || '',
+      header_path: section.content?.header_path || `sections.${trimmedId}.header`,
+      text: section.content?.text || '',
+      text_path: section.content?.text_path || `sections.${trimmedId}.text`,
+      imageUrl: section.content?.imageUrl || '',
+      imagePosition: section.content?.imagePosition || 'left',
+      gridCols: Number(section.content?.gridCols || 3),
+      cardIds: section.content?.cardIds || [],
+      faqItems: section.content?.faqItems || [],
+      mapAddress: section.content?.mapAddress || '1501 N Broadway, Ste 350A/B, Walnut Creek, CA 94596'
+    }
+
     const newSection = {
       id: trimmedId,
       layout: section.layout || 'HEADER_TEXT',
       colors: resolvedColors,
-      content: {
-        ...(section.content || {}),
-        colors: resolvedColors,
-        header: section.content?.header || '',
-        text: section.content?.text || '',
-        imageUrl: section.content?.imageUrl || '',
-        imagePosition: section.content?.imagePosition || 'left',
-        gridCols: Number(section.content?.gridCols || 3),
-        cardIds: section.content?.cardIds || [],
-        faqItems: section.content?.faqItems || [],
-        mapAddress: section.content?.mapAddress || '1501 N Broadway, Ste 350A/B, Walnut Creek, CA 94596'
-      }
+      content: ensureSectionTextPaths(trimmedId, baseContent)
     }
 
     this.data.push(newSection)
@@ -101,12 +204,15 @@ export const SectionStorageService = {
     const index = this.data.findIndex(s => s.id === id)
     if (index === -1) throw new Error(`Section with ID "${id}" not found`)
 
+    const nextId = sectionUpdates.id ? String(sectionUpdates.id).trim() : this.data[index].id
+    const mergedContent = { ...this.data[index].content, ...(sectionUpdates.content || {}) }
+
     const updated = {
       ...this.data[index],
       ...sectionUpdates,
-      id: sectionUpdates.id ? String(sectionUpdates.id).trim() : this.data[index].id,
+      id: nextId,
       colors: { ...this.data[index].colors, ...(sectionUpdates.colors || {}) },
-      content: { ...this.data[index].content, ...(sectionUpdates.content || {}) }
+      content: ensureSectionTextPaths(nextId, mergedContent, nextId !== id ? id : null)
     }
 
     this.data[index] = updated
@@ -175,7 +281,8 @@ export const SectionStorageService = {
 
     const updated = {
       ...this.data[index],
-      id: trimmedNewId
+      id: trimmedNewId,
+      content: ensureSectionTextPaths(trimmedNewId, this.data[index].content || {}, trimmedOldId)
     }
     this.data[index] = updated
     this._persist()

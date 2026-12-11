@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Globe, Heart, House } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { resolveLocalizedText } from '../cards/CardBase'
 import resolveImageUrl from '../resolveImageUrl'
 import '../../../styles/components/modular/sections/HeroSection.css'
 
@@ -14,12 +15,18 @@ const LANGUAGES = [
 // DT-902: Allow individual pages to show untinted photos while retaining the default overlay.
 // DT-902: Reusable split-photo/background hero with optional imagery, icons, CTA, and language control.
 export default function HeroSection ({
-  title, description, imageUrl, imageAlt = '', variant = 'background',
-  contentPosition = 'left', tone = 'teal', iconName,
-  buttonText, buttonLink = '/schedule', showOverlay = true, showLanguageSelector = false, className = '',
+  title, titlePath, description, descriptionPath, imageUrl, imageAlt = '', imageAltPath,
+  variant = 'background', contentPosition = 'left', tone = 'teal', iconName,
+  buttonText, buttonTextPath, buttonLink = '/schedule', showOverlay = true, showLanguageSelector = false, className = '',
   style = {}
 }) {
   const { t, i18n } = useTranslation()
+  const lang = i18n.language || 'en'
+  const resolvedTitle = resolveLocalizedText(t, titlePath, title, lang)
+  const resolvedDescription = resolveLocalizedText(t, descriptionPath, description, lang)
+  const resolvedImageAlt = resolveLocalizedText(t, imageAltPath, imageAlt, lang)
+  const resolvedButtonText = resolveLocalizedText(t, buttonTextPath, buttonText, lang)
+
   const titleId = useId()
   const languageId = useId()
   const [failedImage, setFailedImage] = useState(null)
@@ -32,21 +39,21 @@ export default function HeroSection ({
   return (
     <section
       className={`c4-hero c4-hero--${split ? 'split' : 'background'} c4-hero--${contentPosition === 'right' ? 'right' : 'left'} c4-hero--${tone === 'forest' ? 'forest' : 'teal'}${hasImage ? ' c4-hero--image' : ''}${!showOverlay ? ' c4-hero--no-overlay' : ''}${className ? ` ${className}` : ''}`}
-      aria-labelledby={title ? titleId : undefined}
+      aria-labelledby={resolvedTitle ? titleId : undefined}
       style={style}
     >
       {hasImage && (
-        <img className='c4-hero__image' src={resolvedImage} alt={split ? imageAlt : ''} fetchPriority='high' onError={() => setFailedImage(resolvedImage)} />
+        <img className='c4-hero__image' src={resolvedImage} alt={split ? resolvedImageAlt : ''} fetchPriority='high' onError={() => setFailedImage(resolvedImage)} />
       )}
       <div className='c4-hero__content'>
         <div className='c4-hero__heading'>
           {Icon && <span className={`c4-hero__icon${iconName === 'Heart' ? ' c4-hero__icon--heart' : ''}`} aria-hidden='true'><Icon focusable='false' /></span>}
-          {title && <h1 id={titleId} className='c4-hero__title'>{title}</h1>}
+          {resolvedTitle && <h1 id={titleId} className='c4-hero__title'>{resolvedTitle}</h1>}
         </div>
-        {description && <p className='c4-hero__description'>{description}</p>}
-        {buttonText && (buttonLink.startsWith('http')
-          ? <a className='c4-hero__cta' href={buttonLink} target='_blank' rel='noopener noreferrer'>{buttonText}</a>
-          : <Link className='c4-hero__cta' to={buttonLink}>{buttonText}</Link>)}
+        {resolvedDescription && <p className='c4-hero__description'>{resolvedDescription}</p>}
+        {resolvedButtonText && (buttonLink.startsWith('http')
+          ? <a className='c4-hero__cta' href={buttonLink} target='_blank' rel='noopener noreferrer'>{resolvedButtonText}</a>
+          : <Link className='c4-hero__cta' to={buttonLink}>{resolvedButtonText}</Link>)}
         {showLanguageSelector && (
           <div className='c4-hero__language'>
             <label htmlFor={languageId}><Globe aria-hidden='true' focusable='false' />{t('accessibility.language')}</label>

@@ -2,21 +2,31 @@
 // Preston Ball
 // Modular image card component supporting split media alignment and responsive layout
 
+import { useTranslation } from 'react-i18next'
 import '../../../styles/components/modular/cards/ImageCard.css'
-import CardBody from './CardBase'
+import CardBody, { resolveLocalizedText } from './CardBase'
 import resolveImageUrl from '../resolveImageUrl'
 // DT-893: shared formatting rules (untouched defaults ignored, bold can be turned off)
 import { typographyStyle } from '../typographyStyle'
 
 export default function ImageCard ({
   header,
+  headerPath,
   paragraph,
+  paragraphPath,
   imageUrl,
   imageAlt = '',
+  imageAltPath,
   alignment = 'left',
   typography = {},
   style = {}
 }) {
+  const { t, i18n } = useTranslation()
+  const lang = i18n.language || 'en'
+  const resolvedHeader = resolveLocalizedText(t, headerPath, header, lang)
+  const resolvedParagraph = resolveLocalizedText(t, paragraphPath, paragraph, lang)
+  const resolvedImageAlt = resolveLocalizedText(t, imageAltPath, imageAlt, lang)
+
   const alignClass = alignment === 'right' ? 'card--image-right' : 'card--image-left'
   const headerTypo = typography.header || {}
   const textTypo = typography.paragraph || typography.text || {}
@@ -31,15 +41,15 @@ export default function ImageCard ({
         <img
           className="card__image"
           src={resolvedUrl}
-          alt={imageAlt || header || ''}
+          alt={resolvedImageAlt || resolvedHeader || ''}
           loading="lazy"
         />
       )}
       <div className="card__content">
-        {header && <h3 style={headerStyle}>{header}</h3>}
-        {paragraph && (
+        {resolvedHeader && <h3 style={headerStyle}>{resolvedHeader}</h3>}
+        {resolvedParagraph && (
           <div style={textStyle}>
-            <CardBody text={paragraph} />
+            <CardBody text={resolvedParagraph} />
           </div>
         )}
       </div>

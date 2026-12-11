@@ -29,7 +29,15 @@ export function mapLinksFor (address) {
 // fallback: the map block exactly as the page showed it before DT-909. It is
 // shown while the locations load and if they cannot be loaded, so the
 // section is never blank and the page does not jump.
-export default function LocationMaps ({ fallback, directionsText, mapTitle, hideHeading = true, style }) {
+export default function LocationMaps ({
+  fallback,
+  directionsText,
+  directionsTextPath,
+  mapTitle,
+  mapTitlePath,
+  hideHeading = true,
+  style
+}) {
   // 'loading' | 'ready' | 'failed'
   const [status, setStatus] = useState('loading')
   const [locations, setLocations] = useState([])
@@ -60,9 +68,11 @@ export default function LocationMaps ({ fallback, directionsText, mapTitle, hide
         content={{
           hideHeading,
           header: location.name || mapTitle,
+          header_path: location.name ? undefined : mapTitlePath,
           mapAddress: address,
           phone: location.phone,
           directionsText,
+          directionsText_path: directionsTextPath,
           ...mapLinksFor(address)
         }}
       />

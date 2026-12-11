@@ -5,7 +5,7 @@
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronDown } from 'lucide-react'
-import { pickText } from '../cards/CardBase'
+import { resolveContentText, resolveLocalizedList } from '../cards/CardBase'
 import '../../../styles/components/modular/sections/FAQSection.css'
 
 function FAQItem ({ question, answer, isOpen, onClick }) {
@@ -47,17 +47,20 @@ export default function FAQSection ({
   const [openIndex, setOpenIndex] = useState(null)
 
   const data = content || config?.content || {}
-  const title = pickText(data.title || data.header || config?.title || '', lang) || t('faq.title')
+  const title = resolveContentText(t, data, ['title', 'header'], lang, config?.title) || t('faq.title')
 
   let rawItems = data.faqItems || data.items
+  if (!Array.isArray(rawItems) || rawItems.length === 0) {
+    rawItems = resolveLocalizedList(t, data.faqItems_path || data.items_path, null)
+  }
   if (!Array.isArray(rawItems) || rawItems.length === 0) {
     rawItems = t('faq.items', { returnObjects: true })
   }
 
   const items = Array.isArray(rawItems)
     ? rawItems.map((item) => ({
-      question: pickText(item.question || item.q || '', lang),
-      answer: pickText(item.answer || item.a || '', lang)
+      question: resolveContentText(t, item, ['question', 'q'], lang),
+      answer: resolveContentText(t, item, ['answer', 'a'], lang)
     }))
     : []
 

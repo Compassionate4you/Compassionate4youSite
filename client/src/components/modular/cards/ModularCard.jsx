@@ -3,7 +3,7 @@
 // Card interpreter dispatching layouts and resolving direct element colors for light/dark themes
 
 import { useTranslation } from 'react-i18next'
-import { pickText } from './CardBase'
+import { resolveContentText } from './CardBase'
 import BannerSection from '../sections/BannerSection'
 import ImageCard from './ImageCard'
 import PhotoTextCard from './PhotoTextCard'
@@ -13,12 +13,12 @@ import { resolveElementColor, ensureReadableTextColor } from '../../admin/conten
 
 // DT-902: Welcome paragraph cards can render the shared banner without changing other layouts.
 export default function ModularCard ({ card, theme = 'light', colorSource = 'cms', BannerIcon }) {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
   if (!card) return null
 
   const content = card.content || {}
   const colors = content.colors || card.colors || {}
-  const lang = i18n.language
+  const lang = i18n.language || 'en'
 
   // DT-902: Global mode ignores stored card colours without changing CMS defaults.
   // DT-922 Sprint 9 - PBall: Resolve colors stored directly within the card element when colorSource is 'cms'
@@ -47,10 +47,10 @@ export default function ModularCard ({ card, theme = 'light', colorSource = 'cms
   }
 
   const commonProps = {
-    header: pickText(content.header ?? card.header, lang),
-    paragraph: pickText(content.paragraph || content.text || card.paragraph, lang),
+    header: resolveContentText(t, content, ['header', 'title'], lang, resolveContentText(t, card, ['header', 'title'], lang)),
+    paragraph: resolveContentText(t, content, ['paragraph', 'text'], lang, resolveContentText(t, card, ['paragraph', 'text'], lang)),
     imageUrl: content.imageUrl ?? card.imageUrl,
-    imageAlt: pickText(content.imageAlt ?? card.imageAlt, lang),
+    imageAlt: resolveContentText(t, content, ['imageAlt'], lang, resolveContentText(t, card, ['imageAlt'], lang)),
     symbol: content.symbol || content.iconName || card.symbol,
     alignment: content.alignment || content.facing || card.alignment || 'left',
     // DT-625 Sprint 8 - Preston Ball: Forward typography configuration to cards

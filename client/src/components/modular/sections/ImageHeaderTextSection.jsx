@@ -5,7 +5,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { pickText } from '../cards/CardBase'
+import { resolveContentText } from '../cards/CardBase'
 import resolveImageUrl from '../resolveImageUrl'
 import '../../../styles/components/modular/sections/ImageHeaderTextSection.css'
 // DT-893: shared formatting rules (untouched defaults ignored, bold can be turned off)
@@ -16,14 +16,14 @@ export default function ImageHeaderTextSection ({
   content = {},
   style = {}
 }) {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
   const lang = i18n.language || 'en'
   const data = content || config?.content || {}
-  const header = pickText(data.header || data.title || config?.title || '', lang)
-  const text = pickText(data.text || data.paragraph || '', lang)
+  const header = resolveContentText(t, data, ['header', 'title'], lang, config?.title)
+  const text = resolveContentText(t, data, ['text', 'paragraph'], lang)
   const imageUrl = resolveImageUrl(data.imageUrl || '')
-  const imageAlt = pickText(data.imageAlt || '', lang) || header || 'Section image'
-  const buttonText = pickText(data.buttonText || '', lang)
+  const imageAlt = resolveContentText(t, data, ['imageAlt'], lang) || header || t('common.sectionImage', { defaultValue: 'Section image' })
+  const buttonText = resolveContentText(t, data, ['buttonText'], lang)
   const buttonLink = data.buttonLink || ''
   // DT-625 Sprint 8 - Preston Ball: Support image on left or right
   const imagePosition = data.imagePosition || 'left'

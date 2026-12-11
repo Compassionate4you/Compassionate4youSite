@@ -3,6 +3,7 @@
 // Modular header symbol card component supporting expanded Lucide icon set, optional description, and alignment
 
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   Accessibility,
   Activity,
@@ -43,7 +44,7 @@ import {
   Users,
   Wind
 } from 'lucide-react'
-import CardBody from './CardBase'
+import CardBody, { resolveLocalizedText } from './CardBase'
 import '../../../styles/components/modular/cards/HeaderSymbolCard.css'
 // DT-893: shared formatting rules (untouched defaults ignored, bold can be turned off)
 import { typographyStyle } from '../typographyStyle'
@@ -93,12 +94,19 @@ export const SYMBOL_NAMES = Object.keys(ICONS)
 
 export default function HeaderSymbolCard ({
   header,
+  headerPath,
   paragraph,
+  paragraphPath,
   symbol,
   alignment = 'center',
   typography = {},
   style = {}
 }) {
+  const { t, i18n } = useTranslation()
+  const lang = i18n.language || 'en'
+  const resolvedHeader = resolveLocalizedText(t, headerPath, header, lang)
+  const resolvedParagraph = resolveLocalizedText(t, paragraphPath, paragraph, lang)
+
   const Icon = typeof symbol === 'string' ? ICONS[symbol.toLowerCase()] : null
   const alignClass = `card--align-${alignment || 'center'}`
   const headerTypo = typography.header || {}
@@ -111,10 +119,10 @@ export default function HeaderSymbolCard ({
       <div className="card__symbol" aria-hidden="true">
         {Icon ? <Icon size={32} /> : <span>{symbol || '✦'}</span>}
       </div>
-      {header && <h3 style={headerStyle}>{header}</h3>}
-      {paragraph && (
+      {resolvedHeader && <h3 style={headerStyle}>{resolvedHeader}</h3>}
+      {resolvedParagraph && (
         <div style={textStyle}>
-          <CardBody text={paragraph} />
+          <CardBody text={resolvedParagraph} />
         </div>
       )}
     </article>

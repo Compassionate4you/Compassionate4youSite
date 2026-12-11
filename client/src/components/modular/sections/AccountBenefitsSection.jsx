@@ -5,7 +5,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check } from 'lucide-react'
-import { pickText } from '../cards/CardBase'
+import { resolveContentText, resolveLocalizedList } from '../cards/CardBase'
 import '../../../styles/components/modular/sections/AccountBenefitsSection.css'
 
 export default function AccountBenefitsSection ({
@@ -17,14 +17,19 @@ export default function AccountBenefitsSection ({
   const lang = i18n.language || 'en'
   const data = content || config?.content || {}
 
-  const title = pickText(data.title || data.header || config?.title || '', lang) || t('accountBenefits.title')
-  const rawItems = Array.isArray(data.items) && data.items.length > 0
+  const title = resolveContentText(t, data, ['title', 'header'], lang, config?.title) || t('accountBenefits.title')
+  let rawItems = Array.isArray(data.items) && data.items.length > 0
     ? data.items
-    : t('accountBenefits.items', { returnObjects: true })
+    : resolveLocalizedList(t, data.items_path, null)
+
+  if (!Array.isArray(rawItems) || rawItems.length === 0) {
+    rawItems = t('accountBenefits.items', { returnObjects: true })
+  }
+
   const benefits = Array.isArray(rawItems)
     ? rawItems.map((item) => ({
-      heading: pickText(item?.heading || item?.title || '', lang),
-      description: pickText(item?.description || '', lang)
+      heading: resolveContentText(t, item, ['heading', 'title'], lang),
+      description: resolveContentText(t, item, ['description', 'text'], lang)
     }))
     : []
 

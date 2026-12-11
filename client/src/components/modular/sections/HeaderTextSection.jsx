@@ -4,7 +4,7 @@
 
 import { Heart, HeartHandshake, Users } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { pickText } from '../cards/CardBase'
+import { resolveContentText } from '../cards/CardBase'
 import BannerSection, { getWelcomeBannerIcon } from './BannerSection'
 
 const BANNER_ICON_MAP = {
@@ -19,10 +19,11 @@ export default function HeaderTextSection ({
   content,
   style = {}
 }) {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const lang = i18n.language || 'en'
   const data = content || config?.content || {}
-  const header = pickText(data.header || data.title || config?.title || '', i18n.language)
-  const text = pickText(data.text || data.paragraph || '', i18n.language)
+  const header = resolveContentText(t, data, ['header', 'title'], lang, config?.title)
+  const text = resolveContentText(t, data, ['text', 'paragraph'], lang)
 
   // DT-625 Sprint 8 - Preston Ball: Resolve optional typography styles
   const typography = data.typography || {}

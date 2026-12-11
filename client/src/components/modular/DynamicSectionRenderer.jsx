@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next'
 import { resolveElementColor, getContrastTextColor, ensureReadableTextColor } from '../admin/content/ColorEditor'
 import { SectionStorageService } from '../../services/sectionStorageService'
 import { CardStorageService } from '../../services/cardStorageService'
-import { pickText } from './cards/CardBase'
+import { resolveContentText, resolveLocalizedList } from './cards/CardBase'
 import ImageHeaderTextSection from './sections/ImageHeaderTextSection'
 import FullscreenImageHeaderSection from './sections/FullscreenImageHeaderSection'
 import HeaderTextSection from './sections/HeaderTextSection'
@@ -45,16 +45,16 @@ function computeAccentTextColor (accentValue) {
 }
 
 // DT-875 Sprint 9 - PBall: Resolve card references and inline items for HeaderCards, HeaderStack, and Timeline layouts
-function resolveSectionItems (content = {}, lang = 'en', stripStepNumbers = false, theme = 'light', colorSource = 'cms') {
+function resolveSectionItems (content = {}, lang = 'en', stripStepNumbers = false, theme = 'light', colorSource = 'cms', t = null) {
   const cardIds = Array.isArray(content.cardIds) ? content.cardIds : []
   const resolvedFromCards = cardIds
     .map((id) => CardStorageService.getCardById(id))
     .filter(Boolean)
     .map((card, index) => {
       const c = card.content || {}
-      const rawTitle = pickText(c.header ?? card.header ?? '', lang)
+      const rawTitle = resolveContentText(t, c, ['header', 'title'], lang, resolveContentText(t, card, ['header', 'title'], lang))
       const title = stripStepNumbers ? rawTitle.replace(/^\s*\d+\.\s*/, '') : rawTitle
-      const rawBody = pickText(c.paragraph || c.text || card.paragraph || '', lang)
+      const rawBody = resolveContentText(t, c, ['paragraph', 'text'], lang, resolveContentText(t, card, ['paragraph', 'text'], lang))
       const lines = String(rawBody).split('\n').map(l => l.trim()).filter(Boolean)
       const bulletLines = lines.filter(l => l.startsWith('- ')).map(l => l.slice(2).trim())
       const textLines = lines.filter(l => !l.startsWith('- '))
@@ -80,14 +80,14 @@ function resolveSectionItems (content = {}, lang = 'en', stripStepNumbers = fals
 
   const inlineItems = Array.isArray(content.items)
     ? content.items
-      .filter(item => item && (item.heading || item.title || item.description))
+      .filter(item => item && (item.heading || item.title || item.description || item.heading_path || item.title_path || item.description_path))
       .map((item, idx) => {
-        const rawTitle = pickText(item.title || item.heading || '', lang)
-        const rawDesc = pickText(item.description || '', lang)
+        const rawTitle = resolveContentText(t, item, ['title', 'heading'], lang)
+        const rawDesc = resolveContentText(t, item, ['description', 'text'], lang)
         const lines = String(rawDesc).split('\n').map(l => l.trim()).filter(Boolean)
         const bulletLines = lines.filter(l => l.startsWith('- ')).map(l => l.slice(2).trim())
         const textLines = lines.filter(l => !l.startsWith('- '))
-        const explicitList = Array.isArray(item.listItems) ? item.listItems : undefined
+        const explicitList = resolveLocalizedList(t, item.listItems_path, item.listItems)
         return {
           id: item.id || `inline-item-${idx}`,
           title: stripStepNumbers ? rawTitle.replace(/^\s*\d+\.\s*/, '') : rawTitle,
@@ -115,7 +115,7 @@ export default function DynamicSectionRenderer (props) {
 
 // DT-902: Public pages can bypass CMS palettes while other callers retain them.
 function SectionBody ({ config, sectionId, theme = 'light', colorSource = 'cms' }) {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
   const section = config || (sectionId ? SectionStorageService.getSectionById(sectionId) : null)
   if (!section) return null
 
@@ -164,10 +164,10 @@ function SectionBody ({ config, sectionId, theme = 'light', colorSource = 'cms' 
   if (section.layout === 'WELCOME_HERO' || (section.layout === 'HERO_SECTION' && content.heroVariant === 'welcome')) {
     return (
       <WelcomeHeroSection
-        title={pickText(content.header || content.title || section.title || '', lang)}
-        description={pickText(content.text || content.description || content.subtitle || '', lang)}
+        title={resolveContentText(t, content, ['header', 'title'], lang, section.title)}
+        description={resolveContentText(t, content, ['text', 'description', 'subtitle'], lang)}
         imageUrl={content.imageUrl}
-        imageAlt={pickText(content.imageAlt || '', lang)}
+        imageAlt={resolveContentText(t, content, ['imageAlt'], lang)}
         style={customStyles}
       />
     )
@@ -183,15 +183,15 @@ function SectionBody ({ config, sectionId, theme = 'light', colorSource = 'cms' 
     )
     return (
       <HeroSection
-        title={pickText(content.header || content.title || section.title || '', lang)}
-        description={pickText(content.text || content.description || content.subtitle || '', lang)}
+        title={resolveContentText(t, content, ['header', 'title'], lang, section.title)}
+        description={resolveContentText(t, content, ['text', 'description', 'subtitle'], lang)}
         imageUrl={content.imageUrl}
-        imageAlt={pickText(content.imageAlt || '', lang)}
+        imageAlt={resolveContentText(t, content, ['imageAlt'], lang)}
         variant={variant}
         contentPosition={content.contentPosition || content.imagePosition || 'left'}
         tone={tone}
         iconName={content.icon || content.iconName || undefined}
-        buttonText={pickText(content.buttonText || '', lang)}
+        buttonText={resolveContentText(t, content, ['buttonText'], lang)}
         buttonLink={content.buttonLink || '/schedule'}
         showOverlay={content.showOverlay !== undefined ? Boolean(content.showOverlay) : false}
         showLanguageSelector={Boolean(content.showLanguageSelector)}
@@ -202,8 +202,8 @@ function SectionBody ({ config, sectionId, theme = 'light', colorSource = 'cms' 
   }
 
   if (section.layout === 'LOCATION_MAPS' || (section.layout === 'MAP_SECTION' && content.useDynamicLocations)) {
-    const mapTitle = pickText(content.header || content.title || section.title || '', lang)
-    const directionsText = pickText(content.directionsText || '', lang) || undefined
+    const mapTitle = resolveContentText(t, content, ['header', 'title'], lang, section.title)
+    const directionsText = resolveContentText(t, content, ['directionsText'], lang) || undefined
     const hideHeading = content.hideHeading !== undefined ? Boolean(content.hideHeading) : true
     const fallback = (
       <MapSection
@@ -219,7 +219,9 @@ function SectionBody ({ config, sectionId, theme = 'light', colorSource = 'cms' 
       <LocationMaps
         fallback={fallback}
         mapTitle={mapTitle}
+        mapTitlePath={content.header_path || content.title_path}
         directionsText={directionsText}
+        directionsTextPath={content.directionsText_path}
         hideHeading={hideHeading}
         style={customStyles}
       />
@@ -229,10 +231,10 @@ function SectionBody ({ config, sectionId, theme = 'light', colorSource = 'cms' 
   if (section.layout === 'HEADER_CARDS') {
     return (
       <HeaderCardsSection
-        title={pickText(content.header || content.title || section.title || '', lang)}
-        subtitle={pickText(content.text || content.subtitle || '', lang)}
-        label={pickText(content.label || '', lang)}
-        items={resolveSectionItems(content, lang, false, theme, colorSource)}
+        title={resolveContentText(t, content, ['header', 'title'], lang, section.title)}
+        subtitle={resolveContentText(t, content, ['text', 'subtitle'], lang)}
+        label={resolveContentText(t, content, ['label'], lang)}
+        items={resolveSectionItems(content, lang, false, theme, colorSource, t)}
         backgroundImageUrl={content.imageUrl || content.backgroundImageUrl || undefined}
         headerPosition={content.headerPosition || content.imagePosition || 'left'}
         surface={content.surface || undefined}
@@ -244,10 +246,10 @@ function SectionBody ({ config, sectionId, theme = 'light', colorSource = 'cms' 
   if (section.layout === 'HEADER_STACK') {
     return (
       <HeaderStackSection
-        title={pickText(content.header || content.title || section.title || '', lang)}
-        subtitle={pickText(content.text || content.subtitle || '', lang)}
-        label={pickText(content.label || '', lang)}
-        items={resolveSectionItems(content, lang, false, theme, colorSource)}
+        title={resolveContentText(t, content, ['header', 'title'], lang, section.title)}
+        subtitle={resolveContentText(t, content, ['text', 'subtitle'], lang)}
+        label={resolveContentText(t, content, ['label'], lang)}
+        items={resolveSectionItems(content, lang, false, theme, colorSource, t)}
         columns={Number(content.gridCols || content.columns || 1)}
         style={customStyles}
       />
@@ -257,25 +259,25 @@ function SectionBody ({ config, sectionId, theme = 'light', colorSource = 'cms' 
   if (section.layout === 'TIMELINE_SECTION') {
     return (
       <TimelineSection
-        title={pickText(content.header || content.title || section.title || '', lang)}
-        subtitle={pickText(content.text || content.subtitle || '', lang)}
-        label={pickText(content.label || '', lang)}
-        items={resolveSectionItems(content, lang, true, theme, colorSource)}
+        title={resolveContentText(t, content, ['header', 'title'], lang, section.title)}
+        subtitle={resolveContentText(t, content, ['text', 'subtitle'], lang)}
+        label={resolveContentText(t, content, ['label'], lang)}
+        items={resolveSectionItems(content, lang, true, theme, colorSource, t)}
         style={customStyles}
       />
     )
   }
 
   if (section.layout === 'PAGE_CTA') {
-    const hasPrimary = content.buttonText !== undefined || content.primaryLabel !== undefined
-    const hasHome = content.secondaryButtonText !== undefined || content.homeLabel !== undefined
+    const hasPrimary = content.buttonText !== undefined || content.primaryLabel !== undefined || content.buttonText_path !== undefined || content.primaryLabel_path !== undefined
+    const hasHome = content.secondaryButtonText !== undefined || content.homeLabel !== undefined || content.secondaryButtonText_path !== undefined || content.homeLabel_path !== undefined
     return (
       <PageCallToAction
-        title={pickText(content.header || content.title || section.title || '', lang)}
-        description={pickText(content.text || content.description || content.subtitle || '', lang)}
-        primaryLabel={hasPrimary ? pickText(content.buttonText ?? content.primaryLabel ?? '', lang) : 'Schedule a Consultation'}
+        title={resolveContentText(t, content, ['header', 'title'], lang, section.title)}
+        description={resolveContentText(t, content, ['text', 'description', 'subtitle'], lang)}
+        primaryLabel={hasPrimary ? resolveContentText(t, content, ['buttonText', 'primaryLabel'], lang) : t('common.scheduleConsultation', { defaultValue: 'Schedule a Consultation' })}
         primaryLink={content.buttonLink || content.primaryLink || '/schedule'}
-        homeLabel={hasHome ? pickText(content.secondaryButtonText ?? content.homeLabel ?? '', lang) : 'Back to Welcome'}
+        homeLabel={hasHome ? resolveContentText(t, content, ['secondaryButtonText', 'homeLabel'], lang) : t('common.backToWelcome', { defaultValue: 'Back to Welcome' })}
         homeLink={content.secondaryButtonLink || content.homeLink || '/welcome'}
         style={customStyles}
       />
