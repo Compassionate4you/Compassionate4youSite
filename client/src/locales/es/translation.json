@@ -286,12 +286,12 @@
     "time": "Hora de la Cita",
     "selectTime": "Seleccione una hora",
     "times": {
-      "9": "9:00 a. m.",
-      "10": "10:00 a. m.",
-      "11": "11:00 a. m.",
       "1": "1:00 p. m.",
       "2": "2:00 p. m.",
-      "3": "3:00 p. m."
+      "3": "3:00 p. m.",
+      "9": "9:00 a. m.",
+      "10": "10:00 a. m.",
+      "11": "11:00 a. m."
     },
     "requiredError": "Complete todos los campos obligatorios de la cita.",
     "slotTaken": "reservado",
@@ -724,5 +724,253 @@
     "title": "Página no encontrada",
     "message": "Lo sentimos, no pudimos encontrar la página que busca. Es posible que se haya movido, cambiado de nombre o que no exista.",
     "home": "Volver a la página principal"
+  },
+  "sections": {
+    "sec-landing-about": {
+      "text": "Somos profesionales sanitarios autorizados comprometidos con la prestación de servicios médicos, de rehabilitación y de apoyo personalizados en Contra Costa y comunidades circundantes.",
+      "header": "Acerca de Compassionate Home Health & Hospice"
+    },
+    "sec-landing-faq": {
+      "faqItems": [
+        {
+          "answer": "Ofrecemos enfermería calificada, terapia física, terapia ocupacional, terapia de habla, trabajo social médico y asistencia a la salud doméstica bajo órdenes médicas.",
+          "question": "¿Qué servicios proporciona Compassionate Home Health?"
+        },
+        {
+          "answer": "Los pacientes deben estar confinados en el hogar (con salida a domicilio) y requieren atención médica intermitente calificada certificada por un médico licenciado.",
+          "question": "¿Cómo puedo calificar para la atención de salud en casa?"
+        },
+        {
+          "answer": "Sí, los servicios de salud en el hogar están 100% cubiertos por Medicare, Medi-Cal y la mayoría de los seguros privados cuando se cumplen los criterios de elegibilidad.",
+          "question": "¿La atención médica en el hogar está cubierta por seguro?"
+        },
+        {
+          "answer": "Nuestro equipo clínico normalmente completa una evaluación inicial y comienza el servicio dentro de 24 a 48 horas de recibir una remisión médica.",
+          "question": "¿Cuán rápido pueden empezar los servicios de salud en el hogar?"
+        },
+        {
+          "answer": "La salud en el hogar se centra en la recuperación, la rehabilitación y la gestión de condiciones agudas. Hospice proporciona atención especializada de confort y manejo del dolor para enfermedades terminales avanzadas.",
+          "question": "¿Cuál es la diferencia entre la salud doméstica y el hospicio?"
+        },
+        {
+          "answer": "Sí, las enfermeras registradas están de guardia las 24 horas del día, los 7 días de la semana, incluidos los fines de semana y las vacaciones.",
+          "question": "¿Pueden los pacientes recibir atención los fines de semana o vacaciones?"
+        }
+      ],
+      "header": "Preguntas frecuentes"
+    },
+    "sec-hh-advantages": {
+      "header": "El Compasivo Home Health & Hospice Inc Advantage"
+    },
+    "sec-landing-info-cards": {
+      "header": "Nuestros servicios de especialidades y estándares clínicos"
+    },
+    "sec-hh-specialties": {
+      "header": "Rehabilitación Clínica Especializada"
+    },
+    "sec-hh-cta": {
+      "text": "Nuestro compasivo equipo de ingesta está esperando para coordinar con su médico e iniciar el cuidado dentro de 24 a 48 horas.",
+      "header": "¿Listo para empezar la carrera?"
+    },
+    "sec-landing-caring": {
+      "text": "Desde la rehabilitación clínica hasta la atención compasiva al final de la vida, nuestro equipo multidisciplinar lleva la experiencia hospitalaria a su puerta.",
+      "header": "El cuidado de nuestra comunidad desde 2021"
+    },
+    "sec-landing-contact": {
+      "header": "Contáctenos",
+      "addressLine1": "1501 N Broadway, Ste 350A/B",
+      "addressLine2": "Walnut Creek, CA 94596"
+    },
+    "sec-landing-map": {
+      "header": "Visita nuestra oficina de Walnut Creek",
+      "mapAddress": "1501 N Broadway, Ste 350A/B, Walnut Creek, CA 94596"
+    },
+    "sec-hh-services": {
+      "header": "Disciplinas integrales de salud doméstica"
+    },
+    "sec-hospice-comprehensive": {
+      "header": "Nuestro equipo interdisciplinario de Hospice"
+    },
+    "sec-hospice-process": {
+      "header": "Nuestro proceso de cuidado Hospice 5-Step"
+    },
+    "sec-hospice-above-beyond": {
+      "header": "Más allá de cada familia"
+    },
+    "sec-landing-philosophy": {
+      "text": "Creemos que cada individuo merece un cuidado compasivo y digno en la comodidad y familiaridad de su propio hogar. Nuestro equipo dedicado de médicos y cuidadores colabora estrechamente con familias y médicos para garantizar un apoyo sin problemas.",
+      "header": "Nuestra filosofía"
+    },
+    "sec-hh-hero": {
+      "text": "Restaurar la independencia y la vitalidad en la comodidad de su hogar con la excelencia clínica guiada por médicos.",
+      "header": "Home Health Care Services",
+      "buttonText": "Consultas"
+    },
+    "sec-hospice-benefits": {
+      "header": "Beneficios completos de Hospice"
+    },
+    "sec-hospice-hero": {
+      "text": "Proporcionar comodidad suave, apoyo digno y gestión integral de los síntomas para que cada momento importe.",
+      "header": "Hospice \" Palliative Care",
+      "buttonText": "Consultas"
+    },
+    "sec-hospice-contact": {
+      "header": "Estamos aquí para usted 24/7",
+      "addressLine1": "1501 N Broadway, Ste 350A/B",
+      "addressLine2": "Walnut Creek, CA 94596"
+    },
+    "sec-hospice-understanding": {
+      "header": "Comprensión de la atención Hospice"
+    },
+    "Test-Section": {
+      "text": "Este es un texto descriptivo",
+      "header": "Título o encabezado aquí",
+      "imageAlt": "Gente tocando piezas de rompecabezas con sus manos gruñidas",
+      "buttonText": "Enlace a Google",
+      "mapAddress": "1501 N Broadway, Ste 350A/B, Walnut Creek, CA 94596"
+    },
+    "sec-landing-hero": {
+      "text": "Proporcionar asistencia sanitaria personalizada y de alta calidad en el hogar y apoyo compasivo de hospice para ayudarle y sus seres queridos prosperan con dignidad.",
+      "header": "Compassionate Home Health & Hospice",
+      "imageAlt": "Atención al paciente compasivo",
+      "buttonText": "Cuadro a Consulta"
+    }
+  },
+  "cards": {
+    "card-hh-adv-2": {
+      "header": "Servicio de Atención Clínica 24 horas"
+    },
+    "card-hh-adv-3": {
+      "header": "Transición sin costuras del hospital a domicilio"
+    },
+    "card-hh-chha": {
+      "header": "Home Health Aides",
+      "paragraph": "Asistencia compasiva con baño, higiene personal, aderezo y atención rutinaria esencial bajo supervisión de enfermeras."
+    },
+    "card-hh-msw": {
+      "header": "Trabajo social médico",
+      "paragraph": "Orientación con recursos sanitarios, asesoramiento emocional, sistemas de apoyo comunitario y directivas de salud avanzadas."
+    },
+    "card-hh-multilingual": {
+      "header": "Atención multilingüe",
+      "paragraph": "Personal clínico fluido que ofrece atención en inglés, español, Punjabi, urdu, hindi, mandarín y vietnamita para servir cómodamente a diversas familias."
+    },
+    "card-hh-nurses": {
+      "header": "Enfermería de aptitudes",
+      "paragraph": "Enfermeros registrados que proporcionan tratamiento de heridas, administración de medicamentos, terapias intravenosas y monitoreo integral de enfermedades crónicas."
+    },
+    "card-hh-ot": {
+      "header": "Terapia ocupacional",
+      "paragraph": "Terapias personalizadas que restauran la independencia en las actividades diarias, la educación de equipos adaptables y los ajustes de seguridad en el entorno doméstico."
+    },
+    "card-hh-spec-1": {
+      "header": "Cuidado de enfermedades cardiovasculares"
+    },
+    "card-hh-spec-2": {
+      "header": "Rehabilitación post-quirúrgica ortopédica"
+    },
+    "card-hh-spec-3": {
+      "header": "Recuperación neurológica"
+    },
+    "card-hh-st": {
+      "header": "Terapia de voz",
+      "paragraph": "Patólogos de habla-idioma que ayudan con comunicación cognitiva, trastornos de tracción y restauración del habla."
+    },
+    "card-hosp-ben-1": {
+      "header": "Medicamentos \" Equipo incluido",
+      "paragraph": "Todos los medicamentos para el dolor, medicamentos para el manejo de síntomas, camas hospitalarias, oxígeno y ayudas de movilidad entregados directamente al hogar."
+    },
+    "card-hosp-under-1": {
+      "header": "Filosofía centrada en el confort",
+      "paragraph": "Centrarse en la calidad de vida, alivio del dolor y tranquilidad emocional en lugar de intervención curativa."
+    },
+    "card-hosp-under-2": {
+      "header": "Family & Caregiver Support",
+      "paragraph": "Proporcionar cuidado de respiro, consejos de duelo y orientación práctica de cuidado para los seres queridos cada paso del viaje."
+    },
+    "card-medicare-criteria": {
+      "header": "Criterios de salud de Medicare Home",
+      "imageAlt": "Personas trabajando en un rompecabezas juntos",
+      "paragraph": "Para calificar para los servicios de salud en el hogar de Medicare, un paciente debe estar confinado al hogar y estar bajo cuidado médico que es médico de medicina, médico de osteopatía o médico de medicina podiatrica, e inscrito en el Programa de Medicare."
+    },
+    "card-hh-pt": {
+      "header": "Terapia física",
+      "paragraph": "Rehabilitación física dirigida centrada en la movilidad, la formación de los valores, el equilibrio, la restauración de la fuerza y la prevención de caídas."
+    },
+    "card-hh-adv-1": {
+      "header": "Planes de atención personalizada"
+    },
+    "card-hh-adv-4": {
+      "header": "Colaboración física"
+    },
+    "card-hh-doctors": {
+      "header": "Médicos",
+      "paragraph": "Supervisión física que garantiza planes de tratamiento adaptados, evaluaciones de progreso en curso y estrecha colaboración con los proveedores de atención primaria."
+    },
+    "card-hosp-ab-1": {
+      "header": "Admisión rápida de 2 horas"
+    },
+    "card-hosp-ab-2": {
+      "header": "Entrega de medicamentos del mismo día"
+    },
+    "card-hosp-ab-3": {
+      "header": "Clínicas Dedicadas On-Call"
+    },
+    "card-hosp-ab-4": {
+      "header": "Terapia de música personalizada"
+    },
+    "card-hosp-ab-5": {
+      "header": "Veterano-Centric Hospice Care"
+    },
+    "card-hosp-ab-6": {
+      "header": "Pet Therapy Visitas"
+    },
+    "card-hosp-ab-7": {
+      "header": "Personal de traducción de idiomas múltiples"
+    },
+    "card-hosp-ben-2": {
+      "header": "Cuidado continuo durante las crisis",
+      "paragraph": "Cuidados de enfermería a corto plazo en el hogar durante las bengalas agudas del síntoma para evitar visitas hospitalarias estresantes."
+    },
+    "card-hosp-ben-3": {
+      "header": "Apoyo a los resultados",
+      "paragraph": "Grupos amplios de apoyo y asesoramiento sobre el dolor proporcionados a las familias por hasta 13 meses después de una pérdida."
+    },
+    "card-hosp-comp-1": {
+      "header": "Supervisión médica de enfermería",
+      "paragraph": "Médicos y hospicios inscritos enfermeras dedicadas a manejar el confort, el dolor y los síntomas respiratorios."
+    },
+    "card-hosp-comp-2": {
+      "header": "Orientación Emocional",
+      "paragraph": "Capellanes y consejeros que honran todas las tradiciones culturales y los orígenes de la fe para traer paz mental."
+    },
+    "card-hosp-comp-3": {
+      "header": "Compañero voluntario",
+      "paragraph": "Voluntarios entrenados que ofrecen visitas amistosas, lectura, comodidad musical y cuidador respite."
+    },
+    "card-hosp-step-1": {
+      "header": "1. Consulta inicial"
+    },
+    "card-hosp-step-2": {
+      "header": "2. Evaluación clínica"
+    },
+    "card-hosp-step-3": {
+      "header": "3. Plan de atención personalizada"
+    },
+    "card-hosp-step-4": {
+      "header": "4. Visitas continuas de confort"
+    },
+    "card-hosp-step-5": {
+      "header": "5. Apoyo familiar continuo"
+    },
+    "card-hosp-under-3": {
+      "header": "Cobertura completa",
+      "paragraph": "100% cubierto por Medicare Parte A, Medi-Cal y la mayoría de los principales planes de seguros con cero medicamentos anticuados o costos de equipo."
+    },
+    "card-specialty-services": {
+      "header": "Specialty Services",
+      "imageAlt": "Pareja más vieja sonriendo juntos",
+      "paragraph": "Proporcionar servicios integrales y de alta calidad a nuestros pacientes creando sólidas asociaciones con sus familias, gestores de casos, planificadores de descarga y médicos.\n\nCreemos en crear un equipo de profesionales de cuidado cuyo objetivo es el cuidado y el apoyo de nuestros pacientes."
+    }
   }
 }

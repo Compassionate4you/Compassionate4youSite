@@ -286,12 +286,12 @@
     "time": "Giờ hẹn",
     "selectTime": "Chọn một giờ",
     "times": {
-      "9": "9:00 sáng",
-      "10": "10:00 sáng",
-      "11": "11:00 sáng",
       "1": "1:00 chiều",
       "2": "2:00 chiều",
-      "3": "3:00 chiều"
+      "3": "3:00 chiều",
+      "9": "9:00 sáng",
+      "10": "10:00 sáng",
+      "11": "11:00 sáng"
     },
     "requiredError": "Vui lòng điền đầy đủ các trường bắt buộc của lịch hẹn.",
     "slotTaken": "đã đặt",
@@ -599,5 +599,253 @@
     "title": "Không tìm thấy trang",
     "message": "Rất tiếc, chúng tôi không tìm thấy trang quý vị đang tìm. Trang có thể đã bị di chuyển, đổi tên hoặc không tồn tại.",
     "home": "Về trang chủ"
+  },
+  "sections": {
+    "sec-landing-about": {
+      "text": "Chúng tôi là những chuyên gia chăm sóc y tế được cấp phép để cung cấp dịch vụ y tế, phục hồi sức khỏe và hỗ trợ trên khắp Contra Costa và các cộng đồng xung quanh.",
+      "header": "Giới thiệu về sức khỏe gia đình đầy thương xót"
+    },
+    "sec-landing-faq": {
+      "faqItems": [
+        {
+          "answer": "Chúng tôi cung cấp phương pháp y tá, liệu pháp vật lý trị liệu, liệu pháp nghề nghiệp, liệu pháp ngôn ngữ, công việc xã hội và y tế tại nhà theo yêu cầu của bác sĩ.",
+          "question": "Sức khỏe gia đình đầy lòng trắc ẩn cung cấp những dịch vụ nào?"
+        },
+        {
+          "answer": "Bệnh nhân phải được giới hạn trong nhà (ở nhà) và đòi hỏi một bác sĩ có giấy phép chăm sóc y tế gián đoạn khéo léo.",
+          "question": "Làm thế nào tôi hội đủ điều kiện để được chăm sóc sức khỏe tại nhà?"
+        },
+        {
+          "answer": "Vâng, dịch vụ y tế tại nhà được bảo hiểm 100% bởi Y tế, Medi-Cal, và hầu hết bảo hiểm tư nhân khi các tiêu chuẩn được đáp ứng.",
+          "question": "Bảo hiểm y tế nhà có bảo hiểm không?"
+        },
+        {
+          "answer": "Đội ngũ lâm sàng của chúng tôi thường hoàn thành đánh giá ban đầu và bắt đầu dịch vụ trong vòng 24 đến 48 giờ để nhận một bác sĩ tham khảo.",
+          "question": "Dịch vụ y tế gia đình có thể bắt đầu nhanh đến mức nào?"
+        },
+        {
+          "answer": "Sức khỏe gia đình tập trung vào việc phục hồi, phục hồi và điều kiện cấp tính. Hospie cung cấp phương pháp chăm sóc đặc biệt an ủi và giảm đau cho các bệnh nan y.",
+          "question": "Có sự khác biệt nào giữa sức khỏe gia đình và nhà tế bần?"
+        },
+        {
+          "answer": "Đúng vậy, y tá đăng ký sẽ trực 24 giờ một ngày, 7 ngày một tuần, kể cả cuối tuần và ngày nghỉ.",
+          "question": "Bệnh nhân có thể được chăm sóc vào cuối tuần hay ngày lễ không?"
+        }
+      ],
+      "header": "Những câu hỏi thường xuyên"
+    },
+    "sec-hh-advantages": {
+      "header": "Lợi thế chăm sóc sức khỏe gia đình từ bi"
+    },
+    "sec-landing-info-cards": {
+      "header": "Dịch vụ Y tế và Dịch vụ Đặc biệt"
+    },
+    "sec-hh-specialties": {
+      "header": "Sự phục hồi y tế đặc biệt"
+    },
+    "sec-hh-cta": {
+      "text": "Đội thâm nhập từ bi của chúng tôi đang sẵn sàng hợp tác với bác sĩ của anh và bắt đầu chăm sóc trong vòng 24 đến 48 giờ.",
+      "header": "Sẵn sàng để bắt đầu chăm sóc?"
+    },
+    "sec-landing-caring": {
+      "text": "Từ sự phục hồi lâm sàng cho đến chăm sóc cuối đời từ bi, đội ngũ đa ngành của chúng tôi mang chuyên môn đến ngay trước cửa nhà bạn.",
+      "header": "Chăm sóc cộng đồng kể từ năm 2021"
+    },
+    "sec-landing-contact": {
+      "header": "Liên lạc với chúng tôi",
+      "addressLine1": "1501 N Broadway, Ste 350A/B",
+      "addressLine2": "Walnut Creek, CA 94596"
+    },
+    "sec-landing-map": {
+      "header": "Thăm văn phòng ốc ốc của chúng tôi",
+      "mapAddress": "1501 N Broadway, Ste 350A/B, Walnut Creek, CA 94596"
+    },
+    "sec-hh-services": {
+      "header": "Những kỷ luật sức khỏe gia đình đầy đủ"
+    },
+    "sec-hospice-comprehensive": {
+      "header": "Đội kỹ thuật của chúng tôi"
+    },
+    "sec-hospice-process": {
+      "header": "Tiến trình chăm sóc sức khỏe 5 bước"
+    },
+    "sec-hospice-above-beyond": {
+      "header": "Lên trên và trên cho mỗi gia đình"
+    },
+    "sec-landing-philosophy": {
+      "text": "Chúng tôi tin rằng mỗi cá nhân đều đáng được chăm sóc đầy lòng trắc ẩn, đàng hoàng trong gia đình mình. Đội ngũ y tế và người chăm sóc tận tụy của chúng tôi kết hợp chặt chẽ với gia đình và y sĩ để đảm bảo sự hỗ trợ không ngừng và chân thành.",
+      "header": "Triết học của chúng tôi"
+    },
+    "sec-hh-hero": {
+      "text": "Phục hồi sự độc lập và sức sống trong sự thoải mái của ngôi nhà với sự xuất sắc của y học.",
+      "header": "Dịch vụ chăm sóc sức khỏe tại nhà",
+      "buttonText": "Theo lịch"
+    },
+    "sec-hospice-benefits": {
+      "header": "Những lợi ích đầy hiểu biết"
+    },
+    "sec-hospice-hero": {
+      "text": "Cung cấp sự thoải mái nhẹ nhàng, hỗ trợ trang nghiêm, và quản lý triệu chứng toàn diện vì vậy mỗi thời điểm đều quan trọng.",
+      "header": "Khuyến khích chăm sóc đặc biệt",
+      "buttonText": "Theo lịch"
+    },
+    "sec-hospice-contact": {
+      "header": "Chúng tôi ở đây vì bạn 24/7",
+      "addressLine1": "1501 N Broadway, Ste 350A/B",
+      "addressLine2": "Walnut Creek, CA 94596"
+    },
+    "sec-hospice-understanding": {
+      "header": "Hiểu sự chăm sóc của Hospic"
+    },
+    "Test-Section": {
+      "text": "Đây là đoạn mô tả",
+      "header": "Đầu trang",
+      "imageAlt": "Những người chạm vào mảnh ghép với bàn tay bẩn thỉu của họ",
+      "buttonText": "Liên kết tới Google",
+      "mapAddress": "1501 N Broadway, Ste 350A/B, Walnut Creek, CA 94596"
+    },
+    "sec-landing-hero": {
+      "text": "Cung cấp cá nhân, chất lượng cao trong nhà chăm sóc y tế và hỗ trợ nhà tế bần từ bi để giúp bạn và người thân của bạn phát triển với phẩm giá.",
+      "header": "Thể hiện lòng trắc ẩn",
+      "imageAlt": "Lòng trắc ẩn chăm sóc",
+      "buttonText": "Lên lịch tham vấn"
+    }
+  },
+  "cards": {
+    "card-hh-adv-2": {
+      "header": "Hỗ trợ trên điện thoại 24/7"
+    },
+    "card-hh-adv-3": {
+      "header": "Dịch chuyển không có chỗ ở"
+    },
+    "card-hh-chha": {
+      "header": "Y tế gia đình",
+      "paragraph": "Sự giúp đỡ đầy lòng trắc ẩn về tắm rửa, vệ sinh cá nhân, ăn mặc và chăm sóc thường lệ dưới sự giám sát của y tá."
+    },
+    "card-hh-msw": {
+      "header": "Công việc y khoa",
+      "paragraph": "Điều hướng tài nguyên chăm sóc sức khỏe, tư vấn tình cảm, hệ thống hỗ trợ cộng đồng, và tăng hướng dẫn chăm sóc y tế."
+    },
+    "card-hh-multilingual": {
+      "header": "Sự quan tâm đa ngôn ngữ",
+      "paragraph": "Các nhân viên lâm sàng cung cấp dịch vụ chăm sóc bằng tiếng Anh, Tây Ban Nha, Punjabi, Urdu, Ấn Độ, Mandarin và Việt Nam để phục vụ nhiều gia đình."
+    },
+    "card-hh-nurses": {
+      "header": "Chăm sóc kỹ năng",
+      "paragraph": "Các y tá đăng ký quản lý vết thương, quản lý thuốc men, các liệu pháp nội soi và kiểm tra toàn diện bệnh kinh niên."
+    },
+    "card-hh-ot": {
+      "header": "Trị liệu nghề nghiệp",
+      "paragraph": "Các liệu pháp cá nhân phục hồi sự độc lập trong sinh hoạt hàng ngày, thiết bị thích nghi, giáo dục và điều chỉnh môi trường an toàn trong gia đình."
+    },
+    "card-hh-spec-1": {
+      "header": "Chăm sóc bệnh tim mạch"
+    },
+    "card-hh-spec-2": {
+      "header": "Dịch vụ phục hồi chỉnh sửa"
+    },
+    "card-hh-spec-3": {
+      "header": "Chương trình khôi phục hình cung cấp"
+    },
+    "card-hh-st": {
+      "header": "Trị liệu ngôn ngữ",
+      "paragraph": "Các nhà nghiên cứu ngôn ngữ học hỗ trợ việc giao tiếp nhận thức, rối loạn nuốt và phục hồi ngôn ngữ."
+    },
+    "card-hosp-ben-1": {
+      "header": "Đã bao gồm cả thuốc men và trang bị",
+      "paragraph": "Tất cả thuốc giảm đau, thuốc điều trị triệu chứng, giường bệnh viện, oxy và các phương tiện di động được chuyển thẳng đến nhà."
+    },
+    "card-hosp-under-1": {
+      "header": "Triết học có độ an ủi",
+      "paragraph": "Tập trung vào chất lượng cuộc sống, nỗi đau và sự yên tĩnh về tình cảm thay vì sự can thiệp của người khác."
+    },
+    "card-hosp-under-2": {
+      "header": "Hỗ trợ nhà & chăm sóc",
+      "paragraph": "Ban cho những người thân yêu được nghỉ ngơi, được khuyên bảo về nỗi đau buồn và được chăm sóc một cách thực tế."
+    },
+    "card-medicare-criteria": {
+      "header": "Bệnh tật ở nhà",
+      "imageAlt": "Mọi người cùng nhau làm một câu đố",
+      "paragraph": "Để hội đủ điều kiện chăm sóc sức khỏe tại nhà, bệnh nhân phải ở trong nhà và được bác sĩ chăm sóc, bác sĩ về bệnh lý, bác sĩ về bệnh thần kinh, hoặc bác sĩ về bệnh đậu mùa, và ghi tên vào chương trình Y khoa."
+    },
+    "card-hh-pt": {
+      "header": "Trị liệu thể chất",
+      "paragraph": "Mục tiêu phục hồi sức khỏe tập trung vào việc di chuyển, luyện tập đi lại, thăng bằng, phục hồi sức mạnh và ngăn ngừa ngã."
+    },
+    "card-hh-adv-1": {
+      "header": "Kế hoạch chăm sóc cá nhân"
+    },
+    "card-hh-adv-4": {
+      "header": "Hợp tác với bác sĩ"
+    },
+    "card-hh-doctors": {
+      "header": "Bác sĩ",
+      "paragraph": "Giám thị y tế đảm bảo các kế hoạch điều trị thích hợp, đánh giá tiến độ và hợp tác chặt chẽ với các nhà cung cấp chăm sóc chính."
+    },
+    "card-hosp-ab-1": {
+      "header": "Phát hành nhanh 2 giờ"
+    },
+    "card-hosp-ab-2": {
+      "header": "Giao thuốc cùng ngày"
+    },
+    "card-hosp-ab-3": {
+      "header": "Những bệnh nhân tận tụy"
+    },
+    "card-hosp-ab-4": {
+      "header": "Triết lý âm nhạc cá nhân"
+    },
+    "card-hosp-ab-5": {
+      "header": "Bác sĩ thú y"
+    },
+    "card-hosp-ab-6": {
+      "header": "Bác sĩ thú y đến thăm"
+    },
+    "card-hosp-ab-7": {
+      "header": "Bộ dịch nhiều ngôn ngữ"
+    },
+    "card-hosp-ben-2": {
+      "header": "Sự chăm sóc liên tục trong thời kỳ khó khăn",
+      "paragraph": "Chăm sóc y tế ngắn hạn ở nhà trong lúc có triệu chứng cấp tính để tránh những cuộc thăm bệnh viện căng thẳng."
+    },
+    "card-hosp-ben-3": {
+      "header": "Sự hỗ trợ đầy thương xót",
+      "paragraph": "Những nhóm tư vấn và hỗ trợ đầy đủ cho gia đình trong suốt 13 tháng sau khi mất người thân."
+    },
+    "card-hosp-comp-1": {
+      "header": "Cấp cao y khoa",
+      "paragraph": "Các bác sĩ chuyên khoa và y tá đã đăng ký phòng chăm sóc sức khỏe, cơn đau và triệu chứng hô hấp."
+    },
+    "card-hosp-comp-2": {
+      "header": "Lời khuyên về thiêng liêng và tình cảm",
+      "paragraph": "Các giáo sĩ và cố vấn tôn trọng mọi truyền thống văn hóa và gốc gác đức tin để mang lại bình an tâm trí."
+    },
+    "card-hosp-comp-3": {
+      "header": "Tình nguyện kết bạn",
+      "paragraph": "Những người tình nguyện được huấn luyện để viếng thăm thân thiện, đọc sách, nghe nhạc an ủi và chăm sóc họ."
+    },
+    "card-hosp-step-1": {
+      "header": "1"
+    },
+    "card-hosp-step-2": {
+      "header": "2. Phân tích y tế"
+    },
+    "card-hosp-step-3": {
+      "header": "3. Kế hoạch chăm sóc cá nhân"
+    },
+    "card-hosp-step-4": {
+      "header": "4 Tiếp tục đến thăm những người an ủi"
+    },
+    "card-hosp-step-5": {
+      "header": "5. Sự hỗ trợ liên tục của gia đình"
+    },
+    "card-hosp-under-3": {
+      "header": "Che đậy đầy đủ",
+      "paragraph": "100% được bảo hiểm dưới sự giám sát của Y tế phần A, Medi-Cal, và hầu hết các kế hoạch bảo hiểm chính với số tiền không có thuốc hoặc chi phí thiết bị."
+    },
+    "card-specialty-services": {
+      "header": "Dịch vụ đặc biệt",
+      "imageAlt": "Cặp vợ chồng lớn tuổi mỉm cười với nhau",
+      "paragraph": "Để cung cấp dịch vụ chăm sóc gia đình có chất lượng cao cho bệnh nhân của chúng tôi bằng cách tạo ra những mối quan hệ bền vững với gia đình, quản lý ca bệnh, kế hoạch hóa xuất viện và bác sĩ.\n\nChúng tôi tin vào việc tạo ra một đội ngũ những chuyên gia quan tâm mà mục tiêu của họ là chăm sóc và hỗ trợ bệnh nhân."
+    }
   }
 }
